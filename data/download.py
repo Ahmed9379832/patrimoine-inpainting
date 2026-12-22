@@ -47,8 +47,14 @@ def append_sources(rows: list[dict]):
 
 
 # ----------------------------------------------------------------------------- Kaggle
-def download_kaggle(out: Path):
-    """Nécessite un jeton Kaggle (kaggle.json) ou, sur Kaggle, d'ajouter le jeu au notebook."""
+def download_kaggle(out: Path, classe: str = "true", damaged_out: Path | None = None):
+    """Nécessite un jeton Kaggle (kaggle.json) ou, sur Kaggle, d'ajouter le jeu au notebook.
+
+    Le jeu est organisé en {train,validation,test}/{true,false} :
+      - true  = zelliges intacts  -> données d'entraînement/évaluation (on crée les trous nous-mêmes)
+      - false = zelliges abîmés   -> pas de vérité terrain ; copiés à part pour la démo
+    On ignore le découpage d'origine et on refait notre propre 70/15/15 (data/splits.json).
+    """
     out.mkdir(parents=True, exist_ok=True)
     try:
         import kagglehub
@@ -60,7 +66,14 @@ def download_kaggle(out: Path):
                              f"ou ajoutez le jeu '{KAGGLE_SLUG}' au notebook.")
         src = cand[0]
     from src.data import IMG_EXT
-    files = [p for p in src.rglob("*") if p.suffix.lower() in IMG_EXT]
+    all_files = [p for p in src.rglob("*") if p.suffix.lower() in IMG_EXT]
+    files = [p for p in all_files if classe in p.relative_to(src).parts] if classe else all_files
+    damaged = [p for p in all_files if "false" in p.relative_to(src).parts]
+    print(f"{len(all_files)} images au total, {len(files)} retenues (classe '{classe}'), {len(damaged)} abîmées")
+    if damaged_out is not None and damaged:
+        damaged_out.mkdir(parents=True, exist_ok=True)
+        for p in damaged:
+            shutil.copy2(p, damaged_out / "__".join(p.relative_to(src).parts))
     rows = []
     for p in files:
         rel = p.relative_to(src)
@@ -185,6 +198,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     k = sub.add_parser("kaggle"); k.add_argument("--out", default="data/raw/zellige")
+    k.add_argument("--classe", default="true", help="sous-dossier à garder ('true' = intacts ; '' = tout)")
+    k.add_argument("--abimes", default="data/raw/zellige_abimes", help="où copier les images 'false' (abîmées)")
     w = sub.add_parser("wikimedia")
     w.add_argument("--out", default="data/raw/wikimedia")
     w.add_argument("--categories", nargs="+", default=["Zellij", "Zellige in Morocco", "Zellij in Fez"])
@@ -199,7 +214,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     out = ROOT / a.out if not Path(a.out).is_absolute() else Path(a.out)
     if a.cmd == "kaggle":
-        download_kaggle(out)
+        ab = ROOT / a.abimes if a.abimes else None
+        download_kaggle(out, a.classe, ab)
     elif a.cmd == "wikimedia":
         download_wikimedia(out, a.categories, a.max_files, a.thumb, a.patches_per_image, a.patch_size, a.depth)
     else:
