@@ -1,0 +1,9 @@
+# Paramètres communs des données (hérités par les autres fichiers via `base: data.yaml`)
+seed: 42
+data:
+  image_dir: data/raw/zellige      # rempli par: python data/download.py kaggle
+  splits: data/splits.json         # découpage 70/15/15 versionné dans Git
+  split_ratios: [0.70, 0.15, 0.15]
+  max_images: 1500                 # le sujet recommande 1 000 à 1 500 images
+  size: 128                        # 128x128 (256x256 possible si le temps GPU le permet)
+  num_workers: 2

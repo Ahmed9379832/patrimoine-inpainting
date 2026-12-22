@@ -1,0 +1,23 @@
+# Données et modèles lourds : JAMAIS dans Git (consigne du sujet)
+data/raw/
+data/processed/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+wandb/
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# secrets
+kaggle.json
+.env
+# fichiers volumineux de démo (mettre la vidéo en Release GitHub ou lien Drive si > 20 Mo)
+demo/*.mp4
+!demo/demo_court.mp4
+
+# Environnement local Windows (LANCER_PROJET.bat)
+.deps/
+logs/

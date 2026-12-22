@@ -1,0 +1,17 @@
+base: data.yaml
+name: vqvae
+model:
+  hidden: 128
+  n_res: 2
+  emb_dim: 64
+  n_codes: 512      # taille du dictionnaire de codes visuels
+  downsample: 4     # 128x128 -> grille 32x32 de codes
+  beta: 0.25
+  decay: 0.99
+train:
+  epochs: 100
+  batch_size: 32
+  lr: 3.0e-4
+  amp: false        # le VQ est sensible à la précision : on reste en float32
+  sample_every: 10
+out_dir: checkpoints/vqvae

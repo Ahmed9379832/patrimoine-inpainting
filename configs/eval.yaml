@@ -1,0 +1,17 @@
+base: data.yaml
+split: test
+max_images: null          # null = tout le jeu de test (~225 images)
+mask_types: [square, central, irregular]
+mask_ratios: [0.10, 0.20, 0.40]
+n_proposals: 4            # « quatre propositions » comme dans la démo
+methods: [telea, ns, gan, vqvae_pixelcnn]
+checkpoints:
+  gan: checkpoints/gan/best.pt
+  vqvae: checkpoints/vqvae/best.pt
+  pixelcnn: checkpoints/pixelcnn/best.pt
+pixelcnn:
+  temperature: 1.0
+  top_k: null
+lpips: true               # nécessite `pip install lpips` (télécharge AlexNet)
+n_qualitative: 6          # nombre d'images pour les figures qualitatives
+out_dir: results

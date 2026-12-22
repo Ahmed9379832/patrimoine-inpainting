@@ -1,0 +1,14 @@
+base: data.yaml
+name: pixelcnn
+vqvae_ckpt: checkpoints/vqvae/best.pt
+model:
+  dim: 128
+  n_layers: 12
+  kernel: 5
+  cond_dim: 128
+train:
+  epochs: 80
+  batch_size: 32
+  lr: 3.0e-4
+  amp: true
+out_dir: checkpoints/pixelcnn

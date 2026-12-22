@@ -1,0 +1,22 @@
+{
+ "image_dir": "data/raw/procedural",
+ "size": 64,
+ "n_test_images": 20,
+ "n_proposals": 4,
+ "methods": [
+  "telea",
+  "ns",
+  "gan",
+  "vqvae_pixelcnn"
+ ],
+ "lpips": false,
+ "device": "cpu",
+ "gpu": null,
+ "synthetic_data": true,
+ "params_M": {
+  "telea": 0,
+  "ns": 0,
+  "gan": 2.0,
+  "vqvae_pixelcnn": 2.64
+ }
+}

@@ -1,0 +1,20 @@
+base: data.yaml
+name: gan
+model:
+  base: 32          # canaux de la 1re couche du U-Net
+  z_dim: 64         # dimension du bruit => diversité des propositions
+  n_down: 3
+  d_base: 64
+train:
+  epochs: 80
+  batch_size: 32
+  lr_g: 2.0e-4
+  lr_d: 2.0e-4
+  betas: [0.5, 0.999]
+  w_hole: 6.0       # L1 dans le trou
+  w_valid: 1.0      # L1 hors du trou
+  w_adv: 0.1        # perte adversariale (hinge)
+  w_ms: 1.0         # perte « mode seeking » (diversité)
+  amp: true         # précision mixte (moins de VRAM sur T4)
+  sample_every: 5
+out_dir: checkpoints/gan

@@ -1,0 +1,15 @@
+# Colab / Kaggle fournissent déjà torch et torchvision (compatibles CUDA)
+torch>=2.1
+torchvision>=0.16
+numpy
+opencv-python-headless
+scikit-image
+pandas
+tabulate
+matplotlib
+pyyaml
+lpips
+gradio>=4.44
+kagglehub
+kaggle
+pytest
