@@ -2,7 +2,7 @@
 
 | Élément | Valeur |
 |---|---|
-| Jeu principal | **Moroccan Zellige** (Kaggle, `zelligproject/moroccan-zellige`), ≈ 1 560 fichiers, ≈ 37,5 Mo |
+| Jeu principal | **Moroccan Zellige** (Kaggle, `anassiguedmi/moroccan-zellige`), ≈ 1 560 fichiers, ≈ 37,5 Mo |
 | Utilisation | 1 000 à 1 500 images (`data.max_images`), recadrage carré central, redimensionnées en **128 × 128** |
 | Complément (facultatif) | Wikimedia Commons, catégories zellige : licences libres uniquement (CC0, CC BY, CC BY-SA, domaine public), plusieurs patches 256 × 256 par image source |
 | Données de test du code | Zelliges **procéduraux** (`src/procedural.py`), marqués `procedural` : jamais mélangés aux résultats finaux |

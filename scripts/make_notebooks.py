@@ -37,7 +37,7 @@ NB = {
            "découpage **70/15/15** et visualisation des **masques** (carré, central, irrégulier × 10/20/40 %)."),
         code(SETUP),
         md("## 1. Jeu principal : Kaggle\nSur Colab : déposez votre `kaggle.json` (compte Kaggle → Settings → API). "
-           "Sur Kaggle : ajoutez le jeu `zelligproject/moroccan-zellige` au notebook (bouton *Add data*)."),
+           "Sur Kaggle : ajoutez le jeu `anassiguedmi/moroccan-zellige` au notebook (bouton *Add data*)."),
         code("""# Colab uniquement : jeton Kaggle
 # from google.colab import files; files.upload()  # choisir kaggle.json
 # !mkdir -p ~/.kaggle && mv kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json

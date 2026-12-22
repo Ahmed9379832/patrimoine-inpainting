@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 SOURCES_CSV = ROOT / "data" / "sources.csv"
 FIELDS = ["file", "source", "author", "url", "license", "license_url", "note"]
-KAGGLE_SLUG = "zelligproject/moroccan-zellige"
+KAGGLE_SLUG = "anassiguedmi/moroccan-zellige"
 FREE_LICENSES = ("cc0", "cc by", "cc-by", "public domain", "pd")
 UA = "EMSI-patrimoine-inpainting/1.0 (projet etudiant; contact: voir README)"
 
@@ -67,7 +67,7 @@ def download_kaggle(out: Path):
         dst = out / "__".join(rel.parts)  # aplatit les sous-dossiers sans collision de noms
         shutil.copy2(p, dst)
         rows.append({"file": str(dst.relative_to(ROOT)), "source": "kaggle",
-                     "author": "zelligproject (Kaggle)",
+                     "author": "Anass Iguedmi (Kaggle)",
                      "url": f"https://www.kaggle.com/datasets/{KAGGLE_SLUG}",
                      "license": _kaggle_license(),
                      "note": f"original: {rel}"})
